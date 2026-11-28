@@ -927,6 +927,8 @@ export async function openWizard(selectedIds) {
     }
 
     function refresh() {
+	const scroller = root.querySelector('.c2l-preview-table');
+        const savedScroll = scroller ? scroller.scrollTop : 0;
         root.innerHTML = `
             <div class="c2l-stepbar">${renderStepbar(state)}</div>
             <div class="c2l-body">${renderStepBody()}</div>
@@ -934,6 +936,8 @@ export async function openWizard(selectedIds) {
         `;
         attachStepHandlers(state, refresh);
         attachActionHandlers();
+	const newScroller = root.querySelector('.c2l-preview-table');
+        if (newScroller) { newScroller.scrollTop = savedScroll ; }
     }
 
     function renderStepBody() {
